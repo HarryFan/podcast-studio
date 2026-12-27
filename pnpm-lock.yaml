@@ -50,6 +50,9 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(vite@8.4.6)
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.48(typescript@6.0.3)
 
   apps/fact-check:
     dependencies:

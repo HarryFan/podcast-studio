@@ -40,6 +40,7 @@ pnpm dev        # 同時啟動主站和所有子站
 ```bash
 pnpm typecheck
 pnpm test
+pnpm check:rules       # 檢查微前端規則，例如 store 前綴、子站界線
 pnpm build:localhost   # 正式建置，但子站網址指向本機
 pnpm preview           # 預覽上面的建置結果
 ```
