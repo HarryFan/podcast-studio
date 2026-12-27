@@ -21,19 +21,26 @@ A small micro-frontend app for preparing podcast episodes, built with Vue 3, Vit
 
 ## 開發
 
-專案還在開發中，`pnpm dev` 目前還不能用，進度看規格書最後的任務清單。
+專案還在開發中，目前只有主站和事實查核，口播稿和提詞機會顯示載入失敗。進度看規格書最後的任務清單。
 
 需要 Node 24 和 pnpm。
 
 ```bash
 nvm use
 pnpm install
-pnpm typecheck
-pnpm test
-pnpm dev        # 同時啟動主站和三個子站
+pnpm dev        # 同時啟動主站和所有子站
 ```
 
-打開 http://localhost:5010 。
+打開 http://localhost:5010 。子站也可以單獨打開，例如 http://localhost:5001 ，會使用 mock 資料。
+
+其他指令：
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build:localhost   # 正式建置，但子站網址指向本機
+pnpm preview           # 預覽上面的建置結果
+```
 
 ## 文件
 

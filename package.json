@@ -8,6 +8,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build:localhost": "pnpm --filter \"./apps/*\" build --mode localhost",
+    "preview": "pnpm --parallel --filter \"./apps/*\" preview",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run"
   },
