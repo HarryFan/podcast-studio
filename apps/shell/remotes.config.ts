@@ -13,7 +13,9 @@ const local: RemoteEntries = {
  * 建好 Vercel 專案後填上正式網址。網址不是機密，所以直接放進版控。
  * 還沒建立的專案先不要填：主站會執行那個網址的程式，猜錯就可能載入別人的網站。
  */
-const production: RemoteEntries | null = null
+const production: RemoteEntries | null = {
+  'fact-check': 'https://podcast-studio-fact-check.vercel.app/remoteEntry.js',
+}
 
 export function getRemoteEntries(target: 'local' | 'production'): RemoteEntries {
   const entries = target === 'local' ? local : production
