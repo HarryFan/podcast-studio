@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { ElButton, ElMessage, ElMessageBox } from 'element-plus'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
+import FaultDemoPanel from './FaultDemoPanel.vue'
 import { leaveGuards } from './leave-guards'
+import { faultDemo } from './remotes'
 import SaveErrorNotice from './SaveErrorNotice.vue'
 import { episodeRepository } from './storage'
 
 const router = useRouter()
 const { unreadable } = episodeRepository
+const { isActive: isFaultDemoActive } = faultDemo
+const faultPanelOpen = ref(false)
 
 async function restore() {
   // 先離開子站再寫入：子站卸載時可能會存下最後的輸入，要讓它發生在還原之前。
@@ -38,9 +42,16 @@ async function confirmRestore() {
   </main>
   <template v-else>
     <SaveErrorNotice />
+    <p v-if="isFaultDemoActive" class="fault-notice" role="status">容錯示範中</p>
     <header class="site-header">
       <RouterLink to="/">Podcast 製作台</RouterLink>
-      <ElButton @click="confirmRestore">還原示範資料</ElButton>
+      <div class="actions">
+        <ElButton :aria-expanded="faultPanelOpen" @click="faultPanelOpen = !faultPanelOpen">
+          容錯示範
+        </ElButton>
+        <ElButton @click="confirmRestore">還原示範資料</ElButton>
+      </div>
+      <FaultDemoPanel v-if="faultPanelOpen" />
     </header>
     <main>
       <RouterView v-slot="{ Component, route }">
@@ -79,6 +90,14 @@ main,
   color: inherit;
   font-weight: 600;
   text-decoration: none;
+}
+
+.fault-notice {
+  margin: 0;
+  padding: 8px 16px;
+  background: #fff4d6;
+  color: #5f4300;
+  text-align: center;
 }
 
 .unreadable {

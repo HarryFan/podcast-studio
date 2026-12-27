@@ -1,4 +1,5 @@
 import { getInstance } from '@module-federation/runtime'
+import { createFaultDemo } from './fault-demo'
 import { createStepLoader, type FederationRuntime } from './load-step'
 
 function getRuntime(): FederationRuntime {
@@ -7,10 +8,12 @@ function getRuntime(): FederationRuntime {
   return instance
 }
 
-export const loadStep = createStepLoader({
+const loadRemoteStep = createStepLoader({
   runtime: {
     registerRemotes: (remotes, options) => getRuntime().registerRemotes(remotes, options),
     loadRemote: (id) => getRuntime().loadRemote(id),
   },
   entries: __REMOTE_ENTRIES__,
 })
+
+export const faultDemo = createFaultDemo(loadRemoteStep)
