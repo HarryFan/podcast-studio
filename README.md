@@ -12,6 +12,8 @@ A small micro-frontend app for preparing podcast episodes, built with Vue 3, Vit
 | `apps/prompter` | 子站：提詞機 | 5003 |
 | `packages/contracts` | 主站與子站共用的型別和契約版本 | — |
 
+線上版：[主站](https://podcast-studio-blush.vercel.app)、[事實查核單獨執行](https://podcast-studio-fact-check.vercel.app)
+
 ## 技術
 
 - Vue 3 + TypeScript + Vite
