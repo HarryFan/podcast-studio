@@ -23,7 +23,7 @@ A small micro-frontend app for preparing podcast episodes, built with Vue 3, Vit
 
 ## 開發
 
-專案還在開發中，目前只有主站和事實查核，口播稿和提詞機會顯示載入失敗。進度看規格書最後的任務清單。
+專案還在開發中，提詞機還沒做，會顯示載入失敗。口播稿目前只能在本機執行，還沒部署。進度看規格書最後的任務清單。
 
 需要 Node 24 和 pnpm。
 
