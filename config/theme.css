@@ -1,0 +1,25 @@
+/*
+ * 四個 app 共用的 Element Plus 色彩，在各自的 main.ts 載入，要放在 Element Plus 的樣式後面。
+ * 預設色放在淺色背景上不夠清楚，這裡把會用在文字和按鈕的顏色調深，文字對比至少 4.5:1。
+ */
+:root {
+  --el-color-primary: #1d5fbf;
+  --el-color-primary-rgb: 29, 95, 191;
+  /* 主要按鈕滑過時的背景，上面是白字，不能太淺。 */
+  --el-color-primary-light-3: #2f72d4;
+  --el-color-primary-dark-2: #174c99;
+
+  --el-color-success: #2f7a16;
+  --el-color-success-rgb: 47, 122, 22;
+  --el-color-warning: #8a5a00;
+  --el-color-warning-rgb: 138, 90, 0;
+  --el-color-danger: #b42318;
+  --el-color-danger-rgb: 180, 35, 24;
+  --el-color-error: #b42318;
+  --el-color-error-rgb: 180, 35, 24;
+  --el-color-info: #5c6370;
+  --el-color-info-rgb: 92, 99, 112;
+
+  --el-text-color-secondary: #5c6370;
+  --el-text-color-placeholder: #6b7079;
+}

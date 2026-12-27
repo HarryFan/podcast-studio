@@ -4,8 +4,10 @@ packages:
 
 # 四個 app 共用同一組版本，版本只在這裡改。
 catalog:
+  '@axe-core/playwright': 4.14.1
   '@module-federation/runtime': 2.9.7
   '@module-federation/vite': 1.26.3
+  '@playwright/test': 1.66.1
   '@vitejs/plugin-vue': 6.1.2
   element-plus: 2.14.10
   pinia: 4.1.1

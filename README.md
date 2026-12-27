@@ -41,9 +41,12 @@ pnpm dev        # 同時啟動主站和所有子站
 pnpm typecheck
 pnpm test
 pnpm check:rules       # 檢查微前端規則，例如 store 前綴、子站界線
+pnpm test:e2e          # 正式建置後，用 Chromium 走完整個流程
 pnpm build:localhost   # 正式建置，但子站網址指向本機
 pnpm preview           # 預覽上面的建置結果
 ```
+
+第一次跑 `pnpm test:e2e` 前，先用 `pnpm exec playwright install chromium` 安裝瀏覽器。它會自己啟動四個 app，跑之前要先關掉 `pnpm dev`。
 
 部署方式看 [docs/deployment.md](docs/deployment.md)。
 
