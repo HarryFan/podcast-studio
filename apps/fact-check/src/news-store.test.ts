@@ -45,6 +45,16 @@ test('刪掉最後一則沒查的新聞，就變成已完成', async () => {
   expect((await step()).status).toBe('done')
 })
 
+test('R-15 剩下兩則都確認後，變成已完成', async () => {
+  const { api, store, step } = await setup(halfway)
+  const result = { verdict: 'insufficient', sourceName: '', sourceUrl: '', note: '' } as const
+  await store.confirmCheck(api, 'demo-02-news-2', result)
+  expect(store.news[1]!.factCheck).toEqual(result)
+  expect(await step()).toMatchObject({ status: 'in-progress', reminder: '事實查核還有 1 則沒查完。' })
+  await store.confirmCheck(api, 'demo-02-news-3', result)
+  expect(await step()).toMatchObject({ status: 'done', reminder: null })
+})
+
 test('換一集時不會先看到上一集的新聞', async () => {
   const { store } = await setup()
   const loading = store.load(createMemoryHost(empty).api)

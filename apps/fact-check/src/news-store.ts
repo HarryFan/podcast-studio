@@ -1,4 +1,4 @@
-import type { EpisodeApi, NewsInput, NewsItem } from '@podcast-studio/contracts'
+import type { EpisodeApi, FactCheckResult, NewsInput, NewsItem } from '@podcast-studio/contracts'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { createReport } from './news-rules'
@@ -37,5 +37,11 @@ export const useNewsStore = defineStore('fact-check:news', () => {
     await refresh(api)
   }
 
-  return { news, loaded, load, add, update, remove }
+  async function confirmCheck(api: EpisodeApi, newsId: string, factCheck: FactCheckResult) {
+    const next = news.value.map((item) => (item.id === newsId ? { factCheck } : item))
+    await api.saveFactCheck(newsId, factCheck, createReport(next))
+    await refresh(api)
+  }
+
+  return { news, loaded, load, add, update, remove, confirmCheck }
 })

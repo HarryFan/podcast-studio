@@ -19,7 +19,7 @@ export function isSameNews(a: NewsInput, b: NewsInput): boolean {
 }
 
 /** 一個表情符號算一個字，跟原生 maxlength 的算法不同。 */
-function countCharacters(text: string): number {
+export function countCharacters(text: string): number {
   return Array.from(text).length
 }
 
