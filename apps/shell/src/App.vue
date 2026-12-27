@@ -2,6 +2,7 @@
 import { ElButton, ElMessage, ElMessageBox } from 'element-plus'
 import { nextTick } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
+import { leaveGuards } from './leave-guards'
 import SaveErrorNotice from './SaveErrorNotice.vue'
 import { episodeRepository } from './storage'
 
@@ -10,7 +11,7 @@ const { unreadable } = episodeRepository
 
 async function restore() {
   // 先離開子站再寫入：子站卸載時可能會存下最後的輸入，要讓它發生在還原之前。
-  await router.push('/')
+  await leaveGuards.withoutAsking(() => router.push('/'))
   await nextTick()
   episodeRepository.restore()
   ElMessage.success('已還原示範資料')
