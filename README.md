@@ -42,6 +42,8 @@ pnpm build:localhost   # 正式建置，但子站網址指向本機
 pnpm preview           # 預覽上面的建置結果
 ```
 
+部署方式看 [docs/deployment.md](docs/deployment.md)。
+
 ## 文件
 
 - [規格書](docs/specs/2026-12-27-podcast-studio.md)

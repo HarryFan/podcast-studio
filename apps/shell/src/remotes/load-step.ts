@@ -21,7 +21,7 @@ export interface FederationRuntime {
 
 interface StepLoaderOptions {
   runtime: FederationRuntime
-  entries: Record<StepId, string>
+  entries: Partial<Record<StepId, string>>
   hostVersion?: string
   timeoutMs?: number
 }
@@ -36,13 +36,16 @@ export function createStepLoader({
   const attempts = new Map<StepId, number>()
 
   async function loadModule(step: StepId): Promise<StepLoadResult> {
+    const baseEntry = entries[step]
+    if (!baseEntry) throw new Error('還沒有設定子站網址')
+
     const attempt = attempts.get(step) ?? 0
     attempts.set(step, attempt + 1)
 
     // 執行期和瀏覽器都會記住上次失敗的結果，所以重試時要強制重新註冊，並換一個網址。
     const isRetry = attempt > 0
     const name = step.replace('-', '_')
-    const entry = isRetry ? `${entries[step]}?retry=${Date.now()}` : entries[step]
+    const entry = isRetry ? `${baseEntry}?retry=${Date.now()}` : baseEntry
     runtime.registerRemotes([{ name, entry, type: 'module' }], { force: isRetry })
 
     const remote = (await runtime.loadRemote(`${name}/routes`)) as Partial<RemoteModule> | null

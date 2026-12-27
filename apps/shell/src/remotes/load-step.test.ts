@@ -84,3 +84,10 @@ test('R-35 重試時強制重新註冊，並且換一個入口網址', async () 
   expect(second![0][0].entry).toMatch(/^https:\/\/script\.test\/remoteEntry\.js\?retry=\d+$/)
   expect(second![1]).toEqual({ force: true })
 })
+
+test('還沒有設定網址的子站算載入失敗，不會送出請求', async () => {
+  const runtime = { registerRemotes: vi.fn(), loadRemote: vi.fn() }
+  const loadStep = createStepLoader({ runtime, entries: {} })
+  expect(await loadStep('script')).toEqual({ status: 'failed' })
+  expect(runtime.registerRemotes).not.toHaveBeenCalled()
+})
