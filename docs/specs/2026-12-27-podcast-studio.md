@@ -639,7 +639,7 @@ export interface RemoteModule {
 packages/contracts ──> shell（資料、載入子站）──> fact-check ──> script ──> prompter
 ```
 
-- [ ] **T-01 工作區骨架**
+- [x] **T-01 工作區骨架**
   - 輸入：README 和 `.gitignore`
   - 處理：建立 pnpm workspace、`.nvmrc`、共用的 TypeScript 設定、Vitest
   - 輸出：`pnpm install`、`pnpm typecheck`、`pnpm test` 都能執行；README 的主站 port 改成 5010

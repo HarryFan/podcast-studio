@@ -6,7 +6,7 @@ A small micro-frontend app for preparing podcast episodes, built with Vue 3, Vit
 
 | App | 說明 | 開發 port |
 |---|---|---|
-| `apps/shell` | 主站：集數列表、單集工作台、載入子站 | 5000 |
+| `apps/shell` | 主站：集數列表、單集工作台、載入子站 | 5010 |
 | `apps/fact-check` | 子站：新聞事實查核 | 5001 |
 | `apps/script` | 子站：口播稿 | 5002 |
 | `apps/prompter` | 子站：提詞機 | 5003 |
@@ -21,12 +21,19 @@ A small micro-frontend app for preparing podcast episodes, built with Vue 3, Vit
 
 ## 開發
 
+專案還在開發中，`pnpm dev` 目前還不能用，進度看規格書最後的任務清單。
+
+需要 Node 24 和 pnpm。
+
 ```bash
+nvm use
 pnpm install
+pnpm typecheck
+pnpm test
 pnpm dev        # 同時啟動主站和三個子站
 ```
 
-打開 http://localhost:5000 。
+打開 http://localhost:5010 。
 
 ## 文件
 
