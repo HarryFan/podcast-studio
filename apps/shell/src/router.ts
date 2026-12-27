@@ -1,13 +1,13 @@
 import { STEP_ORDER } from '@podcast-studio/contracts/host'
 import { createRouter, createWebHistory } from 'vue-router'
 import EpisodeView from './views/EpisodeView.vue'
+import HomeView from './views/HomeView.vue'
 import StepContainer from './views/StepContainer.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    // 集數列表還沒做（T-06），先直接進示範 02。
-    { path: '/', redirect: '/episodes/demo-02/fact-check' },
+    { path: '/', component: HomeView },
     {
       path: '/episodes/:id',
       component: EpisodeView,

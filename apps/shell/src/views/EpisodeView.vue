@@ -1,30 +1,29 @@
 <script setup lang="ts">
-import { HOST_CONTEXT_KEY, type Episode } from '@podcast-studio/contracts'
+import { HOST_CONTEXT_KEY, type HostContext } from '@podcast-studio/contracts'
 import { STEP_ORDER } from '@podcast-studio/contracts/host'
-import { provide, ref } from 'vue'
+import { computed, provide } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
-import { getEpisodeHost } from '../episode-hosts'
 import { STEP_LABELS } from '../steps'
+import { episodeRepository } from '../storage'
 
 const props = defineProps<{ id: string }>()
 
-const host = getEpisodeHost(props.id)
-const episode = ref<Episode>()
+const api = episodeRepository.getApi(props.id)
+const episode = computed(() => episodeRepository.find(props.id))
 
-if (host) {
+if (api) {
+  // 離開檢查跟工作台外框一起做（T-06），現在的子站還沒有需要攔下的內容。
+  const host: HostContext = { api, registerLeaveGuard: () => () => {} }
   provide(HOST_CONTEXT_KEY, host)
-  host.api.getEpisode().then((value) => {
-    episode.value = value
-  })
 }
 </script>
 
 <template>
-  <p v-if="!host">找不到這一集</p>
+  <p v-if="!episode">找不到這一集</p>
   <template v-else>
     <header>
-      <p>{{ episode?.number }}</p>
-      <h1>{{ episode?.title }}</h1>
+      <p>{{ episode.number }}</p>
+      <h1>{{ episode.title }}</h1>
       <nav aria-label="製作步驟">
         <RouterLink v-for="step in STEP_ORDER" :key="step" :to="`/episodes/${id}/${step}`">
           {{ STEP_LABELS[step] }}
