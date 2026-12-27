@@ -1,6 +1,6 @@
 # Podcast 製作台規格書
 
-版本：v1.0　狀態：已核准　最後更新：2026-12-27
+版本：v1.1　狀態：已核准　最後更新：2026-12-27
 
 ## 1. 背景與目的
 
@@ -558,7 +558,7 @@ export interface RemoteModule {
 - `bodies` 沒有某則新聞的 key 時，當成空字串，比較內容時也一樣。
 - 主站在方法被呼叫時就同步寫入 `localStorage`，關閉分頁前的最後一次儲存才來得及。
 - 切換步驟、回列表、瀏覽器上一頁和容錯示範，都先呼叫離開檢查。還原示範資料例外（R-05）。
-- 子站單獨執行用的 mock 和示範資料放在 `packages/contracts` 的 `./mock` 子路徑，主站也用同一份示範資料。
+- 子站單獨執行用的 mock 和示範資料放在 `packages/contracts` 的 `./mock` 子路徑，主站也用同一份示範資料。步驟退回等寫入邏輯放在 `./host`，主站和 mock 共用，差別只在資料存到哪裡。
 
 ### 載入子站的順序
 
@@ -630,6 +630,7 @@ export interface RemoteModule {
 | v0.1 | 2026-12-27 | 初稿 | — |
 | v0.2 | 2026-12-27 | 依審稿修正：寫入時一併回報狀態、加上離開檢查、補齊載入順序、儲存失敗和全螢幕的行為；拿掉沒有用到的 `subscribe` | 尚未實作，不需重驗 |
 | v1.0 | 2026-12-27 | 核准。Q-01 到 Q-04 照原案同意 | — |
+| v1.1 | 2026-12-27 | `packages/contracts` 多一個 `./host` 子路徑，行為不變 | 無 |
 
 ## 13. 任務清單
 
@@ -644,10 +645,10 @@ packages/contracts ──> shell（資料、載入子站）──> fact-check �
   - 處理：建立 pnpm workspace、`.nvmrc`、共用的 TypeScript 設定、Vitest
   - 輸出：`pnpm install`、`pnpm typecheck`、`pnpm test` 都能執行；README 的主站 port 改成 5010
   - 驗收：第 10 節 Node 版本
-- [ ] **T-02 共用契約**
+- [x] **T-02 共用契約**
   - 輸入：第 8 節的型別
   - 處理：版本比對、示範資料、記憶體版的存取介面，包含步驟退回
-  - 輸出：`packages/contracts` 和它的 `./mock` 子路徑
+  - 輸出：`packages/contracts` 和它的 `./host`、`./mock` 子路徑
   - 驗收：R-04、R-29
 - [ ] **T-03 最小版：主站載入事實查核**
   - 輸入：打開 `/episodes/demo-02/fact-check`
