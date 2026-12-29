@@ -55,6 +55,10 @@ label {
   overflow-wrap: anywhere;
 }
 
+.editor :deep(textarea) {
+  line-height: 1.8;
+}
+
 .count {
   margin: 4px 0 0;
   color: #5c6370;
