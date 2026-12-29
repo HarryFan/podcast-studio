@@ -15,6 +15,8 @@ const local: RemoteEntries = {
  */
 const production: RemoteEntries | null = {
   'fact-check': 'https://podcast-studio-fact-check.vercel.app/remoteEntry.js',
+  script: 'https://podcast-studio-script.vercel.app/remoteEntry.js',
+  prompter: 'https://podcast-studio-prompter-ruddy.vercel.app/remoteEntry.js',
 }
 
 export function getRemoteEntries(target: 'local' | 'production'): RemoteEntries {
