@@ -1,6 +1,6 @@
 # Podcast 製作台規格書
 
-版本：v1.3　狀態：已核准　最後更新：2026-12-27
+版本：v1.4　狀態：已核准　最後更新：2026-12-30
 
 ## 1. 背景與目的
 
@@ -622,7 +622,7 @@ export interface RemoteModule {
 | Q-04 | 表單已有未確認的內容時再按「查核」，建議會直接蓋掉它 | R-10 | Harry | 已同意（2026-12-27） |
 | Q-05 | 第 10 節的套件版本能不能一起運作，以及子站先失敗、啟動後按「重試」能不能載入 | R-25、R-28、R-35 | 最小版驗證 | 可以，開發模式和正式建置都在 Chromium 測過（2026-12-27） |
 | Q-06 | Vercel 免費方案的限制，以及怎麼跳過沒改到的專案 | R-33 | 查官方文件 | 已查（2026-12-27）。免費方案一個 repo 最多連 25 個專案，每天 100 次部署，同時只能跑一個。連 GitHub 的 pnpm workspace 會自動跳過沒改到的專案；改到 workspace 以外的檔案，例如 `docs/`，四個都會部署 |
-| Q-07 | 四個專案的正式網址 | R-32 | Harry 建立專案後提供 | 部分提供。主站：`https://podcast-studio-blush.vercel.app`；事實查核：`https://podcast-studio-fact-check.vercel.app`；口播稿和提詞機還沒建立 |
+| Q-07 | 四個專案的正式網址 | R-32 | Harry 建立專案後提供 | 已提供（2026-12-30）。主站：`https://podcast-studio-blush.vercel.app`；事實查核：`https://podcast-studio-fact-check.vercel.app`；口播稿：`https://podcast-studio-script.vercel.app`；提詞機：`https://podcast-studio-prompter-ruddy.vercel.app` |
 
 ## 12. 版本紀錄
 
@@ -634,6 +634,7 @@ export interface RemoteModule {
 | v1.1 | 2026-12-27 | `packages/contracts` 多一個 `./host` 子路徑，行為不變 | 無 |
 | v1.2 | 2026-12-27 | 子站的路由要有加前綴的名稱；Q-05 驗證完成 | R-28 |
 | v1.3 | 2026-12-27 | 還沒部署的子站可以不填正式網址；Q-06 查完；新增 `docs/deployment.md` | R-32 |
+| v1.4 | 2026-12-30 | 四個專案都上線，Q-07 補齊網址 | R-32、R-33 |
 
 ## 13. 任務清單
 
@@ -718,8 +719,9 @@ packages/contracts ──> shell（資料、載入子站）──> fact-check �
   - 輸出：測試結果
   - 驗收：成功標準第 1、2 項、第 10 節
   - 結果：在本機的 Chromium 全部通過，指令是 `pnpm test:e2e`。T-08 和 T-10 記的文字對比已修正，共用色彩在 `config/theme.css`。成功標準第 1 項的公開網址要等 T-14 上線後再測；Edge、Safari 和 Firefox 還沒測
-- [ ] **T-14 全部上線**
+- [x] **T-14 全部上線**
   - 輸入：四個 app；建立專案和 push 由 Harry 操作
   - 處理：只更新一個子站做驗證、量首次載入的大小和時間
   - 輸出：四個公開網址、README 的數據和已知限制
   - 驗收：R-33、成功標準第 3 項
+  - 結果：全部通過。只改口播稿並 push 後，只有口播稿重新部署，其他三個都略過，主站重新整理後看得到新版。T-13 留下的成功標準第 1 項也在公開網址通過。建立專案和 push 經 Harry 同意後代為操作
